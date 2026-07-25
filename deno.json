@@ -1,13 +1,12 @@
 {
   "imports": {
-    "@levibostian/decaf-sdk": "jsr:@levibostian/decaf-sdk@0.2.1",
+    "@levibostian/decaf-sdk": "jsr:@levibostian/decaf-sdk@0.7.0",
     "@david/dax": "jsr:@david/dax@0.43.2",
     "@std/assert": "jsr:@std/assert@1.0.14"
   },
   "tasks": {
     "test": "deno test --allow-all --junit-path reports/junit.xml --coverage=reports/coverage/",
     "lint": "deno lint --fix",
-    "compile": "deno compile --output $OUTPUT_FILE_NAME --allow-env --allow-net --allow-run --allow-read --allow-write --target $DENO_TARGET script.ts",
-    "run": "deno run --allow-env --allow-net --allow-run --allow-read --allow-write script.ts"
+    "run": "deno run --quiet --allow-env --allow-net --allow-run --allow-read --allow-write script.ts"
   }
 }
