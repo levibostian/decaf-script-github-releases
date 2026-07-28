@@ -20,11 +20,11 @@ Run using decaf's `shebang` command in your deployment workflow.
 ```yaml
 - uses: levibostian/decaf
   with:
-    get_latest_release_current_branch: decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> get
+    get_latest_release_current_branch: decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> get
     deploy: |
       # your deployment scripts here...
       # at some point (if using GitHub Releases as single source of truth run at the very end) create a new release with the script
-      decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set
+      decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set
     # Other decaf arguments...
 ```
 
@@ -34,8 +34,8 @@ Replace `<version-here>` with a [release](https://github.com/levibostian/decaf-s
 
 ```bash
 decaf \
-  --get-latest-release-current-branch "decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> get" \
-  --deploy "your-script-here && decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set"
+  --get-latest-release-current-branch "decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> get" \
+  --deploy "your-script-here && decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set"
 ```
 
 > Note: Replace `your-script-here` with whatever commands you need to run as part of the deployment process before creating the release. Be sure to run the script *last* because once you create the release, decaf will consider the deployment successful and if you re-run decaf, it will not attempt to re-attempt the deployment.
@@ -54,7 +54,7 @@ If your GitHub repository...
 Example usage:
 
 ```bash 
-decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> get
+decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> get
 ```
 
 ### Set/Create Release
@@ -69,10 +69,10 @@ Example usage:
 
 ```bash
 # Use the default settings to create the release
-decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set
+decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set
 
 # Or, with custom GitHub CLI arguments
-decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set --draft --target {{gitCurrentBranch}}
+decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set --draft --target {{gitCurrentBranch}}
 ```
 
 ### Set GitHub Release Assets
@@ -88,10 +88,10 @@ Example usage:
 ```bash
 # After your deployment script runs, set the assets to upload. 
 # Each asset follows the format: `"path/to/file#Display Name"`
-decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set-assets "dist/binary-linux#Linux Binary" "dist/binary-mac#Mac Binary"
+decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set-assets "dist/binary-linux#Linux Binary" "dist/binary-mac#Mac Binary"
 
 # Then create the release (it will automatically include the assets)
-decaf shebang git@github.com:levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set
+decaf shebang https://github.com/levibostian/decaf-script-github-releases.git/shebang.sh@<version-here> set
 ```
 
 
